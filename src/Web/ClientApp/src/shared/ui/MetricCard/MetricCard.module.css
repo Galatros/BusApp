@@ -1,0 +1,63 @@
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  min-height: 7.4rem;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 1rem;
+  color: var(--text-primary);
+}
+
+.copy {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.copy span {
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+}
+
+.copy strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.05;
+}
+
+.copy small {
+  color: var(--text-secondary);
+}
+
+.primary .icon {
+  background: rgba(255, 107, 87, 0.14);
+  color: var(--accent-primary);
+}
+
+.secondary .icon {
+  background: rgba(15, 158, 154, 0.16);
+  color: var(--accent-secondary);
+}
+
+.accent .icon {
+  background: rgba(79, 140, 255, 0.16);
+  color: var(--accent-quaternary);
+}
+
+.neutral .icon {
+  background: rgba(255, 200, 87, 0.18);
+  color: #b06c00;
+}

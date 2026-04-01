@@ -28,10 +28,11 @@ export function NavMenu() {
     <header>
       <nav>
         <ul>
-          <li><Link to="/">Clean Architecture</Link></li>
+          <li><Link to="/">Bus Delay Monitor</Link></li>
         </ul>
         <ul>
-          <li><Link to="/">Home</Link></li>
+          <li><Link to="/">Mapa opóźnień</Link></li>
+          <li><Link to="/about">Info</Link></li>
           <li><Link to="/counter">Counter</Link></li>
           <li><Link to="/weather">Weather</Link></li>
           <li><Link to="/todo">Tasks</Link></li>

@@ -1,0 +1,14 @@
+{
+  "chart": "histogram",
+  "title": "Rozklad opoznien dla wszystkich obserwacji",
+  "bins": [
+    { "range": "< -2", "count": 21 },
+    { "range": "-2 do 0", "count": 86 },
+    { "range": "0 do 2", "count": 244 },
+    { "range": "2 do 4", "count": 312 },
+    { "range": "4 do 6", "count": 221 },
+    { "range": "6 do 8", "count": 140 },
+    { "range": "8 do 10", "count": 77 },
+    { "range": "> 10", "count": 39 }
+  ]
+}

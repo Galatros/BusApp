@@ -1,5 +1,9 @@
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const rootDir = dirname(fileURLToPath(import.meta.url));
 
 const target =
   process.env['services__webapi__https__0'] ||
@@ -11,9 +15,10 @@ const proxyOptions = target
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  root: rootDir,
   plugins: [react()],
   server: {
-    port: parseInt(process.env.PORT!),
+    port: Number.parseInt(process.env.PORT ?? '5173', 10),
     proxy: proxyOptions
       ? {
           '/api': proxyOptions,
@@ -25,6 +30,6 @@ export default defineConfig({
       : undefined,
   },
   build: {
-    outDir: 'build',
+    outDir: resolve(rootDir, 'build'),
   },
 });

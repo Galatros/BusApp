@@ -1,0 +1,22 @@
+{
+  "chart": "stop-heatmap",
+  "title": "Heatmapa opoznien na przystankach w Krakowie",
+  "metric": "medianDelayMinutes",
+  "center": {
+    "lat": 50.0619,
+    "lon": 19.9368,
+    "zoom": 12
+  },
+  "data": [
+    { "stopId": "101", "stopName": "Rondo Mogilskie", "lat": 50.06633, "lon": 19.96057, "value": 6.8, "sampleSize": 212 },
+    { "stopId": "102", "stopName": "Dworzec Glowny Tunel", "lat": 50.06809, "lon": 19.94741, "value": 5.2, "sampleSize": 185 },
+    { "stopId": "103", "stopName": "Politechnika", "lat": 50.07231, "lon": 19.94955, "value": 3.6, "sampleSize": 170 },
+    { "stopId": "104", "stopName": "Teatr Slowackiego", "lat": 50.06472, "lon": 19.94467, "value": 4.8, "sampleSize": 201 },
+    { "stopId": "105", "stopName": "Plac Inwalidow", "lat": 50.06692, "lon": 19.92383, "value": 3.1, "sampleSize": 154 },
+    { "stopId": "106", "stopName": "Krowodrza Gorka P+R", "lat": 50.09142, "lon": 19.9243, "value": 2.4, "sampleSize": 121 },
+    { "stopId": "107", "stopName": "Bronowice", "lat": 50.08128, "lon": 19.88936, "value": 2.1, "sampleSize": 118 },
+    { "stopId": "108", "stopName": "Rondo Grunwaldzkie", "lat": 50.04887, "lon": 19.92823, "value": 5.7, "sampleSize": 191 },
+    { "stopId": "109", "stopName": "Starowislna", "lat": 50.0541, "lon": 19.94545, "value": 4.5, "sampleSize": 165 },
+    { "stopId": "110", "stopName": "Nowy Biezanow P+R", "lat": 50.02218, "lon": 20.02262, "value": 2.8, "sampleSize": 103 }
+  ]
+}

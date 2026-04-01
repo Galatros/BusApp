@@ -1,0 +1,72 @@
+.list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.95rem;
+  padding: 0.95rem 1rem;
+  border-radius: 1.2rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  background: rgba(255, 107, 87, 0.12);
+  color: var(--accent-primary);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.copy {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.titleRow,
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.titleRow strong {
+  font-size: 1rem;
+}
+
+.titleRow span {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.progressTrack {
+  overflow: hidden;
+  height: 0.78rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc857 0%, #f7a652 45%, #ff6b57 100%);
+}
+
+.meta {
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}

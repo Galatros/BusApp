@@ -1,0 +1,70 @@
+.wrapper {
+  display: grid;
+  gap: 1rem;
+}
+
+.chart {
+  width: 100%;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--grid-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 6;
+}
+
+.axisLabel {
+  fill: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.seriesLine {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seriesArea {
+  opacity: 1;
+}
+
+.point {
+  stroke: var(--surface-strong);
+  stroke-width: 3;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.swatch {
+  display: inline-flex;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.12);
+}
+
+.legendItem strong,
+.legendItem small {
+  display: block;
+}
+
+.legendItem small {
+  color: var(--text-secondary);
+}
