@@ -1,6 +1,7 @@
 import type { WeekHourHeatmapChart as WeekHourHeatmapChartType } from '../model/types';
 import { formatDelayMinutes } from '../../../shared/lib/format';
 import { getHeatColor } from '../../../shared/lib/colorScale';
+import { ChartEmptyState } from '../../../shared/ui/ChartEmptyState/ChartEmptyState';
 import styles from './WeekHeatmapChart.module.css';
 
 type WeekHeatmapChartProps = {
@@ -8,6 +9,15 @@ type WeekHeatmapChartProps = {
 };
 
 export function WeekHeatmapChart({ dataset }: WeekHeatmapChartProps) {
+  if (dataset.values.length === 0) {
+    return (
+      <ChartEmptyState
+        description="Po zmianie filtrów żaden rekord nie trafił do macierzy. Wybierz inne linie albo szerszy przedział dat."
+        title="Brak danych dla heatmapy tygodniowej"
+      />
+    );
+  }
+
   const maxValue = Math.max(...dataset.values.map((cell) => cell.value));
   const peakCell = [...dataset.values].sort((left, right) => right.value - left.value)[0];
   const valueMap = new Map(dataset.values.map((cell) => [`${cell.day}-${cell.hourRange}`, cell.value]));
@@ -16,7 +26,7 @@ export function WeekHeatmapChart({ dataset }: WeekHeatmapChartProps) {
     <div className={styles.wrapper}>
       <div className={styles.legendRow}>
         <p>
-          Najgoretsze okno: <strong>{peakCell.day}</strong> <strong>{peakCell.hourRange}</strong> z wynikiem{' '}
+          Najgorętsze okno: <strong>{peakCell.day}</strong> <strong>{peakCell.hourRange}</strong> z wynikiem{' '}
           <strong>{formatDelayMinutes(peakCell.value)}</strong>
         </p>
         <div className={styles.legendScale}>
@@ -31,7 +41,7 @@ export function WeekHeatmapChart({ dataset }: WeekHeatmapChartProps) {
         style={{ gridTemplateColumns: `6.4rem repeat(${dataset.days.length}, minmax(0, 1fr))` }}
       >
         <div className={styles.corner}>
-          <span>2h slot</span>
+          <span>slot 2h</span>
         </div>
 
         {dataset.days.map((day) => (

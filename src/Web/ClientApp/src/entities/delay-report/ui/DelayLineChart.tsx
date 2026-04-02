@@ -1,6 +1,7 @@
 import type { DelayLineChart as DelayLineChartType, DelayLineSeries } from '../model/types';
 import { formatDelayMinutes, formatShortTime } from '../../../shared/lib/format';
 import { getSeriesColor, withAlpha } from '../../../shared/lib/colorScale';
+import { ChartEmptyState } from '../../../shared/ui/ChartEmptyState/ChartEmptyState';
 import styles from './DelayLineChart.module.css';
 
 type DelayLineChartProps = {
@@ -33,6 +34,15 @@ function getPointCoordinates(series: DelayLineSeries, maxDelay: number) {
 }
 
 export function DelayLineChart({ dataset }: DelayLineChartProps) {
+  if (dataset.series.length === 0) {
+    return (
+      <ChartEmptyState
+        description="Wykres liniowy pokazuje tylko aktywne linie z filtra. Teraz nie ma żadnej serii do narysowania."
+        title="Brak danych dla trendu linii"
+      />
+    );
+  }
+
   const allValues = dataset.series.flatMap((series) => series.data.map((point) => point.delayMinutes));
   const maxDelay = Math.ceil(Math.max(...allValues, 1) + 1);
   const tickValues = Array.from({ length: 5 }, (_, index) => Number(((maxDelay / 4) * index).toFixed(0)));
@@ -110,7 +120,7 @@ export function DelayLineChart({ dataset }: DelayLineChartProps) {
               <span className={styles.swatch} style={{ backgroundColor: getSeriesColor(index) }} />
               <div>
                 <strong>{series.routeName}</strong>
-                <small>Srednio {formatDelayMinutes(averageDelay)}</small>
+                <small>Średnio {formatDelayMinutes(averageDelay)}</small>
               </div>
             </div>
           );

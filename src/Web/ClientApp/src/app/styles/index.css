@@ -70,6 +70,53 @@ img {
   background: linear-gradient(180deg, rgba(9, 16, 27, 0.8) 0%, rgba(11, 22, 36, 0.95) 100%);
 }
 
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 400;
+}
+
+.leaflet-bar {
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  width: 2.4rem;
+  height: 2.4rem;
+  line-height: 2.4rem;
+  border-bottom: 1px solid var(--border-soft);
+  background-color: var(--top-bar-surface);
+  color: var(--text-primary);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: 0;
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background-color: var(--surface-muted);
+}
+
+.leaflet-touch .leaflet-bar a {
+  width: 2.5rem;
+  height: 2.5rem;
+  line-height: 2.5rem;
+}
+
+.leaflet-control-zoom a.leaflet-disabled,
+.leaflet-control-zoom a.leaflet-disabled:hover {
+  background-color: var(--surface);
+  color: var(--text-tertiary);
+}
+
 .leaflet-control-attribution {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);

@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --font-body: 'Manrope', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI Variable', 'Segoe UI', sans-serif;
   --font-heading: 'Space Grotesk', 'Segoe UI Variable', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', 'Cascadia Code', monospace;
   --radius-xs: 0.8rem;
@@ -17,6 +17,7 @@
   --accent-quaternary: #4f8cff;
   --background: #f4f1ea;
   --background-elevated: rgba(255, 252, 246, 0.78);
+  --top-bar-surface: #fffaf5;
   --surface: rgba(255, 255, 255, 0.72);
   --surface-strong: rgba(255, 255, 255, 0.9);
   --surface-muted: rgba(255, 255, 255, 0.52);
@@ -34,6 +35,7 @@
   --border-soft: rgba(148, 163, 184, 0.12);
   --background: #07111f;
   --background-elevated: rgba(10, 20, 35, 0.78);
+  --top-bar-surface: #091525;
   --surface: rgba(8, 17, 31, 0.76);
   --surface-strong: rgba(10, 20, 35, 0.88);
   --surface-muted: rgba(18, 30, 48, 0.64);

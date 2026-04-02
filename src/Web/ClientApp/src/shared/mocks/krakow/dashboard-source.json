@@ -1,0 +1,114 @@
+{
+  "city": "Kraków",
+  "scopeLabel": "Raport dzienny",
+  "availableDateRange": {
+    "start": "2026-03-24",
+    "end": "2026-04-02"
+  },
+  "defaultDateRange": {
+    "start": "2026-03-27",
+    "end": "2026-04-02"
+  },
+  "routeGroups": [
+    {
+      "groupId": "tram-regular",
+      "label": "Tramwaj - normalna",
+      "description": "Najważniejsze linie tramwajowe w korytarzu centrum i południa miasta.",
+      "routes": [
+        { "routeId": "18", "routeName": "Linia 18", "shortName": "18", "badgeLabel": "18", "color": "#ff6b57", "mode": "tram", "serviceType": "regular" },
+        { "routeId": "50", "routeName": "Linia 50", "shortName": "50", "badgeLabel": "50", "color": "#4f8cff", "mode": "tram", "serviceType": "regular" },
+        { "routeId": "52", "routeName": "Linia 52", "shortName": "52", "badgeLabel": "52", "color": "#0f9e9a", "mode": "tram", "serviceType": "regular" }
+      ]
+    },
+    {
+      "groupId": "bus-regular",
+      "label": "Autobus - normalna",
+      "description": "Główne linie autobusowe spinające centrum, kampusy i osiedla.",
+      "routes": [
+        { "routeId": "124", "routeName": "Linia 124", "shortName": "124", "badgeLabel": "124", "color": "#f76f51", "mode": "bus", "serviceType": "regular" },
+        { "routeId": "152", "routeName": "Linia 152", "shortName": "152", "badgeLabel": "152", "color": "#ffc857", "mode": "bus", "serviceType": "regular" },
+        { "routeId": "164", "routeName": "Linia 164", "shortName": "164", "badgeLabel": "164", "color": "#5ab96b", "mode": "bus", "serviceType": "regular" },
+        { "routeId": "194", "routeName": "Linia 194", "shortName": "194", "badgeLabel": "194", "color": "#7d7aff", "mode": "bus", "serviceType": "regular" },
+        { "routeId": "502", "routeName": "Linia 502", "shortName": "502", "badgeLabel": "502", "color": "#ef476f", "mode": "bus", "serviceType": "regular" },
+        { "routeId": "503", "routeName": "Linia 503", "shortName": "503", "badgeLabel": "503", "color": "#118ab2", "mode": "bus", "serviceType": "regular" }
+      ]
+    },
+    {
+      "groupId": "bus-night",
+      "label": "Autobus - nocna",
+      "description": "Linie nocne z mocniejszym akcentem w późnych godzinach.",
+      "routes": [
+        { "routeId": "608", "routeName": "Linia 608", "shortName": "608", "badgeLabel": "608N", "color": "#8f5cf7", "mode": "bus", "serviceType": "night" },
+        { "routeId": "610", "routeName": "Linia 610", "shortName": "610", "badgeLabel": "610N", "color": "#ff8c42", "mode": "bus", "serviceType": "night" },
+        { "routeId": "904", "routeName": "Linia 904", "shortName": "904", "badgeLabel": "904N", "color": "#ff477e", "mode": "bus", "serviceType": "night" }
+      ]
+    },
+    {
+      "groupId": "bus-agglomeration",
+      "label": "Autobus - linia aglomeracyjna",
+      "description": "Linie do strefy podmiejskiej i węzłów P+R.",
+      "routes": [
+        { "routeId": "239", "routeName": "Linia 239", "shortName": "239", "badgeLabel": "239", "color": "#06d6a0", "mode": "bus", "serviceType": "agglomeration" },
+        { "routeId": "301", "routeName": "Linia 301", "shortName": "301", "badgeLabel": "301", "color": "#ffd166", "mode": "bus", "serviceType": "agglomeration" },
+        { "routeId": "307", "routeName": "Linia 307", "shortName": "307", "badgeLabel": "307", "color": "#00b4d8", "mode": "bus", "serviceType": "agglomeration" }
+      ]
+    }
+  ],
+  "stops": [
+    { "stopId": "101", "stopName": "Rondo Mogilskie", "lat": 50.06633, "lon": 19.96057, "hotspotWeight": 1.45, "servedRouteIds": ["18", "50", "52", "124", "152", "502", "503"] },
+    { "stopId": "102", "stopName": "Dworzec Główny Tunel", "lat": 50.06809, "lon": 19.94741, "hotspotWeight": 1.2, "servedRouteIds": ["124", "152", "502", "503", "608", "610", "904"] },
+    { "stopId": "103", "stopName": "Politechnika", "lat": 50.07231, "lon": 19.94955, "hotspotWeight": 0.86, "servedRouteIds": ["18", "50", "52", "124", "152"] },
+    { "stopId": "104", "stopName": "Teatr Słowackiego", "lat": 50.06472, "lon": 19.94467, "hotspotWeight": 1.02, "servedRouteIds": ["18", "50", "52", "124", "152", "164", "194"] },
+    { "stopId": "105", "stopName": "Plac Inwalidów", "lat": 50.06692, "lon": 19.92383, "hotspotWeight": 0.72, "servedRouteIds": ["18", "52", "124", "152", "164"] },
+    { "stopId": "106", "stopName": "Krowodrza Górka P+R", "lat": 50.09142, "lon": 19.9243, "hotspotWeight": 0.68, "servedRouteIds": ["50", "52", "164", "194", "608"] },
+    { "stopId": "107", "stopName": "Bronowice Małe", "lat": 50.08211, "lon": 19.90043, "hotspotWeight": 0.74, "servedRouteIds": ["124", "152", "194", "502"] },
+    { "stopId": "108", "stopName": "Rondo Grunwaldzkie", "lat": 50.04887, "lon": 19.92823, "hotspotWeight": 1.28, "servedRouteIds": ["18", "52", "124", "194", "608", "610"] },
+    { "stopId": "109", "stopName": "Czerwone Maki P+R", "lat": 50.0116, "lon": 19.89972, "hotspotWeight": 0.92, "servedRouteIds": ["18", "194", "301", "307", "608"] },
+    { "stopId": "110", "stopName": "Nowy Bieżanów P+R", "lat": 50.02218, "lon": 20.02262, "hotspotWeight": 0.88, "servedRouteIds": ["50", "52", "164", "503", "904"] },
+    { "stopId": "111", "stopName": "Wieliczka Rynek", "lat": 49.98785, "lon": 20.06044, "hotspotWeight": 0.64, "servedRouteIds": ["301", "307", "904"] },
+    { "stopId": "112", "stopName": "Kombinat", "lat": 50.08444, "lon": 20.03758, "hotspotWeight": 0.83, "servedRouteIds": ["239", "503", "610"] }
+  ],
+  "timeSlots": [
+    { "label": "00-02", "startHour": 0, "trafficLoad": 0.2 },
+    { "label": "02-04", "startHour": 2, "trafficLoad": 0.1 },
+    { "label": "04-06", "startHour": 4, "trafficLoad": 0.35 },
+    { "label": "06-08", "startHour": 6, "trafficLoad": 1.45 },
+    { "label": "08-10", "startHour": 8, "trafficLoad": 1.7 },
+    { "label": "10-12", "startHour": 10, "trafficLoad": 0.85 },
+    { "label": "12-14", "startHour": 12, "trafficLoad": 0.78 },
+    { "label": "14-16", "startHour": 14, "trafficLoad": 1.18 },
+    { "label": "16-18", "startHour": 16, "trafficLoad": 1.92 },
+    { "label": "18-20", "startHour": 18, "trafficLoad": 1.08 },
+    { "label": "20-22", "startHour": 20, "trafficLoad": 0.56 },
+    { "label": "22-24", "startHour": 22, "trafficLoad": 0.42 }
+  ],
+  "dateProfiles": [
+    { "date": "2026-03-24", "dayLabel": "wtorek", "dayShortLabel": "Wt", "networkPressure": 0.88, "note": "stabilny dzień roboczy" },
+    { "date": "2026-03-25", "dayLabel": "środa", "dayShortLabel": "Śr", "networkPressure": 0.96, "note": "lekki deszcz po południu" },
+    { "date": "2026-03-26", "dayLabel": "czwartek", "dayShortLabel": "Czw", "networkPressure": 1.02, "note": "większy ruch w centrum" },
+    { "date": "2026-03-27", "dayLabel": "piątek", "dayShortLabel": "Pt", "networkPressure": 1.18, "note": "mocny szczyt popołudniowy" },
+    { "date": "2026-03-28", "dayLabel": "sobota", "dayShortLabel": "Sob", "networkPressure": 0.74, "note": "luźniejsza sobota" },
+    { "date": "2026-03-29", "dayLabel": "niedziela", "dayShortLabel": "Ndz", "networkPressure": 0.68, "note": "spokojna niedziela" },
+    { "date": "2026-03-30", "dayLabel": "poniedziałek", "dayShortLabel": "Pon", "networkPressure": 1.0, "note": "powrót pełnego ruchu" },
+    { "date": "2026-03-31", "dayLabel": "wtorek", "dayShortLabel": "Wt", "networkPressure": 1.06, "note": "ruch uczelniany i biurowy" },
+    { "date": "2026-04-01", "dayLabel": "środa", "dayShortLabel": "Śr", "networkPressure": 1.14, "note": "wydarzenie w centrum miasta" },
+    { "date": "2026-04-02", "dayLabel": "czwartek", "dayShortLabel": "Czw", "networkPressure": 1.04, "note": "stabilizacja po wydarzeniu" }
+  ],
+  "routeProfiles": [
+    { "routeId": "18", "baseDelayMinutes": 0.95, "slotSensitivity": 1.3, "stopSensitivity": 0.85, "daySensitivity": 1.05, "weekendModifier": -0.3, "volatility": 0.38, "slotBoosts": { "06-08": 0.9, "08-10": 1.15, "16-18": 1.2, "18-20": 0.55 }, "stopBoosts": { "101": 0.55, "108": 0.35, "109": 0.4 } },
+    { "routeId": "50", "baseDelayMinutes": 1.15, "slotSensitivity": 1.45, "stopSensitivity": 0.92, "daySensitivity": 1.08, "weekendModifier": -0.28, "volatility": 0.42, "slotBoosts": { "06-08": 1.15, "08-10": 1.35, "14-16": 0.65, "16-18": 1.55, "18-20": 0.9 }, "stopBoosts": { "101": 0.62, "106": 0.26, "110": 0.5 } },
+    { "routeId": "52", "baseDelayMinutes": 1.22, "slotSensitivity": 1.52, "stopSensitivity": 0.96, "daySensitivity": 1.12, "weekendModifier": -0.32, "volatility": 0.44, "slotBoosts": { "06-08": 1.22, "08-10": 1.46, "14-16": 0.78, "16-18": 1.68, "18-20": 0.94 }, "stopBoosts": { "101": 0.66, "108": 0.48, "110": 0.54 } },
+    { "routeId": "124", "baseDelayMinutes": 1.08, "slotSensitivity": 1.06, "stopSensitivity": 0.82, "daySensitivity": 1.0, "weekendModifier": -0.18, "volatility": 0.35, "slotBoosts": { "06-08": 0.82, "08-10": 0.94, "16-18": 1.12, "18-20": 0.48 }, "stopBoosts": { "101": 0.52, "102": 0.28, "108": 0.34 } },
+    { "routeId": "152", "baseDelayMinutes": 0.88, "slotSensitivity": 0.96, "stopSensitivity": 0.7, "daySensitivity": 0.92, "weekendModifier": -0.16, "volatility": 0.32, "slotBoosts": { "06-08": 0.74, "08-10": 0.86, "16-18": 0.98 }, "stopBoosts": { "101": 0.34, "102": 0.24, "104": 0.28 } },
+    { "routeId": "164", "baseDelayMinutes": 1.12, "slotSensitivity": 1.08, "stopSensitivity": 0.76, "daySensitivity": 0.96, "weekendModifier": -0.2, "volatility": 0.34, "slotBoosts": { "06-08": 0.84, "14-16": 0.44, "16-18": 1.08, "18-20": 0.42 }, "stopBoosts": { "104": 0.36, "106": 0.22, "110": 0.28 } },
+    { "routeId": "194", "baseDelayMinutes": 1.04, "slotSensitivity": 1.0, "stopSensitivity": 0.78, "daySensitivity": 0.98, "weekendModifier": -0.1, "volatility": 0.33, "slotBoosts": { "08-10": 0.82, "12-14": 0.3, "16-18": 0.92 }, "stopBoosts": { "108": 0.46, "109": 0.28, "106": 0.26 } },
+    { "routeId": "502", "baseDelayMinutes": 1.28, "slotSensitivity": 1.18, "stopSensitivity": 0.84, "daySensitivity": 1.04, "weekendModifier": -0.22, "volatility": 0.36, "slotBoosts": { "06-08": 1.06, "08-10": 1.18, "16-18": 1.24, "18-20": 0.58 }, "stopBoosts": { "101": 0.58, "102": 0.4, "107": 0.22 } },
+    { "routeId": "503", "baseDelayMinutes": 1.22, "slotSensitivity": 1.12, "stopSensitivity": 0.88, "daySensitivity": 1.02, "weekendModifier": -0.18, "volatility": 0.37, "slotBoosts": { "06-08": 0.98, "08-10": 1.12, "16-18": 1.32, "18-20": 0.62 }, "stopBoosts": { "101": 0.56, "110": 0.36, "112": 0.3 } },
+    { "routeId": "608", "baseDelayMinutes": 0.74, "slotSensitivity": 0.64, "stopSensitivity": 0.72, "daySensitivity": 0.78, "weekendModifier": 0.58, "volatility": 0.46, "slotBoosts": { "00-02": 1.2, "02-04": 0.88, "22-24": 0.96 }, "stopBoosts": { "102": 0.3, "108": 0.42, "109": 0.26 } },
+    { "routeId": "610", "baseDelayMinutes": 0.78, "slotSensitivity": 0.68, "stopSensitivity": 0.74, "daySensitivity": 0.8, "weekendModifier": 0.62, "volatility": 0.45, "slotBoosts": { "00-02": 1.08, "02-04": 0.82, "22-24": 1.02 }, "stopBoosts": { "102": 0.24, "108": 0.36, "112": 0.28 } },
+    { "routeId": "904", "baseDelayMinutes": 0.82, "slotSensitivity": 0.72, "stopSensitivity": 0.78, "daySensitivity": 0.84, "weekendModifier": 0.7, "volatility": 0.47, "slotBoosts": { "00-02": 1.16, "02-04": 0.9, "22-24": 1.08 }, "stopBoosts": { "102": 0.28, "110": 0.24, "111": 0.2 } },
+    { "routeId": "239", "baseDelayMinutes": 0.98, "slotSensitivity": 0.86, "stopSensitivity": 0.72, "daySensitivity": 0.88, "weekendModifier": -0.08, "volatility": 0.31, "slotBoosts": { "06-08": 0.7, "14-16": 0.48, "16-18": 0.84 }, "stopBoosts": { "112": 0.4 } },
+    { "routeId": "301", "baseDelayMinutes": 1.14, "slotSensitivity": 0.94, "stopSensitivity": 0.8, "daySensitivity": 0.92, "weekendModifier": -0.06, "volatility": 0.32, "slotBoosts": { "06-08": 0.78, "08-10": 0.86, "14-16": 0.54, "16-18": 0.88 }, "stopBoosts": { "109": 0.3, "111": 0.24 } },
+    { "routeId": "307", "baseDelayMinutes": 1.18, "slotSensitivity": 0.98, "stopSensitivity": 0.84, "daySensitivity": 0.94, "weekendModifier": -0.04, "volatility": 0.34, "slotBoosts": { "06-08": 0.84, "08-10": 0.94, "14-16": 0.58, "16-18": 0.94 }, "stopBoosts": { "109": 0.34, "111": 0.28 } }
+  ]
+}

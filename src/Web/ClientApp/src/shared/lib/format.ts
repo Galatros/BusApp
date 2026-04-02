@@ -25,3 +25,18 @@ export function formatDashboardDate(timestamp: string) {
     year: 'numeric'
   }).format(new Date(timestamp));
 }
+
+export function formatShortDate(dateValue: string) {
+  return new Intl.DateTimeFormat('pl-PL', {
+    day: 'numeric',
+    month: 'short'
+  }).format(new Date(`${dateValue}T00:00:00`));
+}
+
+export function formatDateRangeShort(startDate: string, endDate: string) {
+  if (startDate === endDate) {
+    return formatShortDate(startDate);
+  }
+
+  return `${formatShortDate(startDate)} - ${formatShortDate(endDate)}`;
+}

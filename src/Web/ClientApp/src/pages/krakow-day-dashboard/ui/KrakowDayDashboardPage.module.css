@@ -1,4 +1,85 @@
 .page {
   position: relative;
-  padding: 1.25rem 0 2.5rem;
+  min-height: 100vh;
+  padding: 0 1rem 2.5rem;
+}
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  border: 1px solid var(--border-soft);
+  background-color: var(--top-bar-surface);
+  box-shadow: var(--shadow-soft);
+  overflow: visible;
+  isolation: isolate;
+}
+
+.content {
+  min-width: 0;
+}
+
+.topBarScopes {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topBarActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .topBar {
+    gap: 0.5rem;
+    padding: 0.48rem 0.58rem;
+  }
+
+  .topBarActions {
+    gap: 0.42rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding-inline: 0.75rem;
+  }
+
+  .topBar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.48rem;
+  }
+
+  .topBarActions {
+    gap: 0.32rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-inline: 0.35rem;
+  }
+
+  .topBar {
+    padding: 0.32rem 0.34rem;
+    gap: 0.24rem;
+  }
+
+  .topBarActions {
+    gap: 0.22rem;
+  }
 }

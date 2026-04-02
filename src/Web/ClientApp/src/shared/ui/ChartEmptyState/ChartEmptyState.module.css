@@ -1,0 +1,32 @@
+.emptyState {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  min-height: 12rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border: 1px dashed var(--border-soft);
+  background: var(--surface-muted);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(255, 107, 87, 0.14);
+  color: var(--accent-primary);
+}
+
+.emptyState strong {
+  font-size: 1rem;
+}
+
+.emptyState p {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

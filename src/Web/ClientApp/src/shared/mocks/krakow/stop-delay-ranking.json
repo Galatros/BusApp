@@ -1,0 +1,60 @@
+{
+  "chart": "stop-ranking",
+  "title": "Najbardziej opoznione przystanki",
+  "data": [
+    {
+      "stopId": "101",
+      "stopName": "Rondo Mogilskie",
+      "district": "Grzegorzki",
+      "interchangeType": "wezel tramwajowo-autobusowy",
+      "referenceDelayMinutes": 6.8,
+      "referenceDelayedTripsPercent": 84.1,
+      "referenceSampleSize": 212
+    },
+    {
+      "stopId": "108",
+      "stopName": "Rondo Grunwaldzkie",
+      "district": "Debniki",
+      "interchangeType": "wezel tramwajowo-autobusowy",
+      "referenceDelayMinutes": 5.9,
+      "referenceDelayedTripsPercent": 81.5,
+      "referenceSampleSize": 198
+    },
+    {
+      "stopId": "102",
+      "stopName": "Dworzec Glowny Tunel",
+      "district": "Stare Miasto",
+      "interchangeType": "terminal autobusowy",
+      "referenceDelayMinutes": 5.4,
+      "referenceDelayedTripsPercent": 79.2,
+      "referenceSampleSize": 185
+    },
+    {
+      "stopId": "104",
+      "stopName": "Teatr Slowackiego",
+      "district": "Stare Miasto",
+      "interchangeType": "przystanek centralny",
+      "referenceDelayMinutes": 4.9,
+      "referenceDelayedTripsPercent": 74.8,
+      "referenceSampleSize": 201
+    },
+    {
+      "stopId": "109",
+      "stopName": "Czerwone Maki P+R",
+      "district": "Debniki",
+      "interchangeType": "wezel P+R",
+      "referenceDelayMinutes": 4.6,
+      "referenceDelayedTripsPercent": 71.9,
+      "referenceSampleSize": 176
+    },
+    {
+      "stopId": "110",
+      "stopName": "Nowy Biezanow P+R",
+      "district": "Biezanow-Prokocim",
+      "interchangeType": "wezel P+R",
+      "referenceDelayMinutes": 4.3,
+      "referenceDelayedTripsPercent": 69.4,
+      "referenceSampleSize": 168
+    }
+  ]
+}

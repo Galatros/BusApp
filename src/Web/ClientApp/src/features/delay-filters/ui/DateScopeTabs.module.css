@@ -1,0 +1,100 @@
+.scopeTabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-muted);
+}
+
+.activeTab,
+.inactiveTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.54rem 0.76rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.activeTab {
+  background: linear-gradient(135deg, rgba(255, 107, 87, 0.94), rgba(247, 166, 82, 0.92));
+  color: #fff7ef;
+  box-shadow: var(--shadow-soft);
+}
+
+.inactiveTab {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.labelShort {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .scopeTabs {
+    gap: 0.24rem;
+    padding: 0.18rem;
+  }
+
+  .activeTab,
+  .inactiveTab {
+    min-height: 2.3rem;
+    padding: 0.44rem 0.62rem;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .scopeTabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .activeTab,
+  .inactiveTab {
+    min-height: 2.55rem;
+    padding: 0.58rem 0.82rem;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .scopeTabs {
+    gap: 0.18rem;
+    padding: 0.16rem;
+  }
+
+  .activeTab,
+  .inactiveTab {
+    min-height: 2.22rem;
+    padding: 0.34rem 0.16rem;
+    font-size: 0.72rem;
+  }
+
+  .labelFull {
+    display: none;
+  }
+
+  .labelShort {
+    display: inline;
+  }
+}
+
+@media (max-width: 360px) {
+  .activeTab,
+  .inactiveTab {
+    min-height: 2.08rem;
+    padding-inline: 0.12rem;
+    font-size: 0.66rem;
+  }
+}

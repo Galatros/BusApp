@@ -1,5 +1,6 @@
 import type { DelayedRoutesRankingChart as DelayedRoutesRankingChartType } from '../model/types';
 import { formatCompactNumber, formatDelayMinutes, formatPercent } from '../../../shared/lib/format';
+import { ChartEmptyState } from '../../../shared/ui/ChartEmptyState/ChartEmptyState';
 import styles from './DelayedRoutesRanking.module.css';
 
 type DelayedRoutesRankingProps = {
@@ -7,6 +8,15 @@ type DelayedRoutesRankingProps = {
 };
 
 export function DelayedRoutesRanking({ dataset }: DelayedRoutesRankingProps) {
+  if (dataset.data.length === 0) {
+    return (
+      <ChartEmptyState
+        description="Ranking pokazuje tylko linie, które mają dane po przejściu przez filtry. Obecnie lista jest pusta."
+        title="Brak danych dla rankingu"
+      />
+    );
+  }
+
   const maxAverageDelay = Math.max(...dataset.data.map((route) => route.avgDelayMinutes));
 
   return (
@@ -29,8 +39,8 @@ export function DelayedRoutesRanking({ dataset }: DelayedRoutesRankingProps) {
             </div>
 
             <div className={styles.meta}>
-              <small>{formatPercent(route.delayedTripsPercent)} kursow opoznionych</small>
-              <small>{formatCompactNumber(route.sampleSize)} probek</small>
+              <small>{formatPercent(route.delayedTripsPercent)} kursów opóźnionych</small>
+              <small>{formatCompactNumber(route.sampleSize)} próbek</small>
             </div>
           </div>
         </li>

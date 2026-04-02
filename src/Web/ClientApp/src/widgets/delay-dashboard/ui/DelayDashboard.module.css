@@ -1,14 +1,11 @@
 .page {
-  width: min(1440px, calc(100% - 2rem));
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 1.4rem 0 3rem;
 }
 
 .hero {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  align-items: flex-start;
   margin-bottom: 1.4rem;
 }
 
@@ -45,10 +42,6 @@
   color: var(--text-secondary);
 }
 
-.heroActions {
-  flex-shrink: 0;
-}
-
 .metaRow {
   display: flex;
   flex-wrap: wrap;
@@ -78,33 +71,6 @@
   color: var(--text-secondary);
 }
 
-.scopeRail {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.2rem;
-}
-
-.scopeActive,
-.scopeInactive {
-  padding: 0.7rem 1rem;
-  border-radius: 999px;
-  font-weight: 700;
-  box-shadow: var(--shadow-soft);
-}
-
-.scopeActive {
-  background: linear-gradient(135deg, rgba(255, 107, 87, 0.94), rgba(247, 166, 82, 0.92));
-  color: #fff7ef;
-}
-
-.scopeInactive {
-  background: var(--surface-strong);
-  color: var(--text-tertiary);
-  border: 1px solid var(--border-soft);
-  cursor: not-allowed;
-}
-
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -126,13 +92,20 @@
   grid-column: span 4;
 }
 
-.matrixCard,
 .lineCard {
   grid-column: span 8;
 }
 
 .histogramCard {
   grid-column: span 4;
+}
+
+.stopRankingCard {
+  grid-column: span 4;
+}
+
+.matrixCard {
+  grid-column: span 8;
 }
 
 .mapBody {
@@ -146,6 +119,7 @@
 
   .mapCard,
   .rankingCard,
+  .stopRankingCard,
   .matrixCard,
   .lineCard,
   .histogramCard {
@@ -160,7 +134,7 @@
   }
 
   .hero {
-    flex-direction: column;
+    margin-bottom: 1.1rem;
   }
 
   .heroCopy h1 {

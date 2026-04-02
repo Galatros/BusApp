@@ -1,5 +1,6 @@
 .shell {
-  position: relative;
+  display: grid;
+  gap: 1rem;
 }
 
 .mapFrame {
@@ -14,21 +15,23 @@
   height: clamp(26rem, 58vh, 42rem);
 }
 
+.summaryBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  gap: 1rem;
+  align-items: start;
+}
+
 .hotspots,
 .legend {
-  position: absolute;
-  z-index: 500;
   background: var(--map-legend-background);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border-soft);
+  border-radius: 1.25rem;
   box-shadow: var(--shadow-soft);
 }
 
 .hotspots {
-  top: 1rem;
-  left: 1rem;
-  width: min(16rem, calc(100% - 2rem));
-  border-radius: 1.25rem;
   padding: 0.95rem 1rem;
 }
 
@@ -71,10 +74,6 @@
 }
 
 .legend {
-  right: 1rem;
-  bottom: 1rem;
-  width: min(18rem, calc(100% - 2rem));
-  border-radius: 1.2rem;
   padding: 0.9rem 1rem;
 }
 
@@ -115,11 +114,8 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 768px) {
-  .hotspots,
-  .legend {
-    position: static;
-    width: 100%;
-    margin-top: 0.85rem;
+@media (max-width: 900px) {
+  .summaryBand {
+    grid-template-columns: 1fr;
   }
 }

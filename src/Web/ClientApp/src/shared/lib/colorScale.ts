@@ -1,5 +1,5 @@
 const HEAT_STOPS = ['#0f766e', '#35b09b', '#8ad57d', '#f2d46d', '#f7a652', '#f76f51', '#d83f3f'];
-const SERIES_COLORS = ['#ff6b57', '#0f9e9a', '#4f8cff', '#ffc857'];
+const SERIES_COLORS = ['#ff6b57', '#0f9e9a', '#4f8cff', '#ffc857', '#8f5cf7', '#06d6a0', '#ef476f', '#118ab2', '#5ab96b', '#ff8c42'];
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);

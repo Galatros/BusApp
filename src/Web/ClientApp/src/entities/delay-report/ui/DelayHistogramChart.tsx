@@ -1,5 +1,6 @@
 import type { DelayHistogramChart as DelayHistogramChartType } from '../model/types';
 import { formatCompactNumber } from '../../../shared/lib/format';
+import { ChartEmptyState } from '../../../shared/ui/ChartEmptyState/ChartEmptyState';
 import styles from './DelayHistogramChart.module.css';
 
 type DelayHistogramChartProps = {
@@ -12,11 +13,20 @@ export function DelayHistogramChart({ dataset }: DelayHistogramChartProps) {
   const maxCount = Math.max(...dataset.bins.map((bin) => bin.count));
   const totalCount = dataset.bins.reduce((sum, bin) => sum + bin.count, 0);
 
+  if (totalCount === 0) {
+    return (
+      <ChartEmptyState
+        description="Histogram potrzebuje obserwacji po przejściu przez filtry. Spróbuj wybrać większy zakres dat albo więcej linii."
+        title="Brak danych dla histogramu"
+      />
+    );
+  }
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.summary}>
         <strong>{formatCompactNumber(totalCount)}</strong>
-        <span>wszystkich obserwacji opoznien i przyspieszen</span>
+        <span>wszystkich obserwacji opóźnień i przyspieszeń</span>
       </div>
 
       <div className={styles.chart}>

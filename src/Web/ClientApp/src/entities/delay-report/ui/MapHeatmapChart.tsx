@@ -4,6 +4,7 @@ import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import type { StopHeatmapChart, StopHeatmapDatum } from '../model/types';
 import { formatCompactNumber, formatDelayMinutes } from '../../../shared/lib/format';
 import { getHeatColor, withAlpha } from '../../../shared/lib/colorScale';
+import { ChartEmptyState } from '../../../shared/ui/ChartEmptyState/ChartEmptyState';
 import styles from './MapHeatmapChart.module.css';
 
 type ThemeModeValue = 'light' | 'dark';
@@ -18,6 +19,15 @@ const LIGHT_TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{
 const DARK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
 export function MapHeatmapChart({ dataset, themeMode, topStops }: MapHeatmapChartProps) {
+  if (dataset.data.length === 0) {
+    return (
+      <ChartEmptyState
+        description="Wybierz co najmniej jedna linie albo poszerz zakres dat, aby zobaczyc mape ciepla dla przystankow."
+        title="Brak danych dla mapy"
+      />
+    );
+  }
+
   const maxValue = Math.max(...dataset.data.map((item) => item.value));
   const center: [number, number] = [dataset.center.lat, dataset.center.lon];
   const tileUrl = themeMode === 'dark' ? DARK_TILE_URL : LIGHT_TILE_URL;
@@ -32,7 +42,7 @@ export function MapHeatmapChart({ dataset, themeMode, topStops }: MapHeatmapChar
           zoom={dataset.center.zoom}
         >
           <TileLayer
-            attribution='&copy; OpenStreetMap contributors &copy; CARTO'
+            attribution="&copy; OpenStreetMap contributors &copy; CARTO"
             subdomains="abcd"
             url={tileUrl}
           />
@@ -85,25 +95,27 @@ export function MapHeatmapChart({ dataset, themeMode, topStops }: MapHeatmapChar
         </MapContainer>
       </div>
 
-      <aside className={styles.hotspots}>
-        <span className={styles.badge}>Top hotspoty</span>
-        <ul>
-          {topStops.map((stop) => (
-            <li key={stop.stopId}>
-              <strong>{stop.stopName}</strong>
-              <span>{formatDelayMinutes(stop.value)}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
+      <div className={styles.summaryBand}>
+        <aside className={styles.hotspots}>
+          <span className={styles.badge}>Top hotspoty</span>
+          <ul>
+            {topStops.map((stop) => (
+              <li key={stop.stopId}>
+                <strong>{stop.stopName}</strong>
+                <span>{formatDelayMinutes(stop.value)}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
 
-      <div className={styles.legend}>
-        <span>Mediana opoznienia</span>
-        <div className={styles.scale} />
-        <div className={styles.scaleLabels}>
-          <small>0 min</small>
-          <small>{formatDelayMinutes(maxValue / 2)}</small>
-          <small>{formatDelayMinutes(maxValue)}</small>
+        <div className={styles.legend}>
+          <span>Mediana opoznienia</span>
+          <div className={styles.scale} />
+          <div className={styles.scaleLabels}>
+            <small>0 min</small>
+            <small>{formatDelayMinutes(maxValue / 2)}</small>
+            <small>{formatDelayMinutes(maxValue)}</small>
+          </div>
         </div>
       </div>
     </div>
