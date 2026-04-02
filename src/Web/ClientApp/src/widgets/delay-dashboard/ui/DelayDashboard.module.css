@@ -112,6 +112,31 @@
   padding-top: 1rem;
 }
 
+.chartState,
+.chartStateError {
+  display: grid;
+  min-height: 20rem;
+  place-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.chartState p,
+.chartStateError p {
+  max-width: 24rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.chartState {
+  color: var(--text-secondary);
+}
+
+.chartStateError {
+  color: var(--accent-primary);
+}
+
 @media (max-width: 1280px) {
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));

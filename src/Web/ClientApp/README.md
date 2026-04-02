@@ -1,59 +1,49 @@
 # BusApp React Client
 
-This project uses [Vite](https://vitejs.dev/) with React 19 and TypeScript.
+Frontend uses Vite, React 19 and TypeScript.
 
-## Available Scripts
+The active app is the new dashboard flow built around:
 
-### `npm start`
+- `src/app` for bootstrap, router and global styles
+- `src/pages` for page-level orchestration
+- `src/widgets` for the dashboard layout
+- `src/features` for filters, theme and current-user concerns
+- `src/entities` for delay-report DTOs, chart hooks and chart components
+- `src/shared` for generic UI primitives, helpers and local JSON seeds
 
-Runs the app in development mode with hot module replacement.
-Opens at [https://localhost:44447](https://localhost:44447).
+## Scripts
 
-The development server proxies API requests to the ASP.NET Core backend.
+`npm start`
+Runs the Vite development server with proxy support for the ASP.NET Core backend.
 
-### `npm run build`
+`npm run build`
+Builds the production bundle into `build/`.
 
-Builds the app for production to the `build` folder.
-Optimizes the build for best performance.
+`npm run preview`
+Serves the production build locally.
 
-### `npm run preview`
+`npm run lint`
+Runs ESLint for the TypeScript source tree.
 
-Previews the production build locally.
+## Dashboard Data Flow
 
-### `npm run lint`
+The dashboard no longer builds a single client-side snapshot from local selectors.
 
-Runs ESLint on the src directory.
+1. `GET /api/reports/delays/catalog` loads filter metadata.
+2. Filter state lives in React and is shared by the whole page.
+3. Each chart requests its own read model in parallel:
+   - `stop-heatmap`
+   - `week-heatmap`
+   - `line-chart`
+   - `histogram`
+   - `routes-ranking`
+   - `stops-ranking`
+4. The backend mock implementation currently prepares those responses from JSON seeds in `src/shared/mocks/krakow`.
 
-## Project Structure
+## Local Mock Files
 
-- `src/` - React source code
-- `src/main.jsx` - Application entry point
-- `src/App.js` - Root component
-- `src/components/` - React components
-- `public/` - Static assets (favicon, manifest)
-- `vite.config.ts` - Vite configuration with proxy settings
-- `index.html` - HTML template
+The temporary backend mock uses these files as seed input:
 
-## Environment Variables
-
-Vite environment variables must be prefixed with `VITE_` to be exposed to client code.
-
-Example:
-```
-VITE_API_URL=https://api.example.com
-```
-
-Access in code:
-```javascript
-const apiUrl = import.meta.env.VITE_API_URL;
-```
-
-## HTTPS Configuration
-
-The development server uses ASP.NET Core development certificates for HTTPS.
-Run `npm start` to automatically set up certificates via `aspnetcore-https.js`.
-
-## Learn More
-
-- [Vite Documentation](https://vitejs.dev/)
-- [React Documentation](https://react.dev/)
+- `src/shared/mocks/krakow/dashboard-source.json`
+- `src/shared/mocks/krakow/stop-delay-ranking.json`
+- `src/shared/mocks/krakow/current-user-session.json`

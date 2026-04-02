@@ -1,0 +1,13 @@
+{
+  "isAuthenticated": true,
+  "profile": {
+    "fullName": "Alicja Kaczmarek",
+    "roleLabel": "Dyspozytorka sieci miejskiej",
+    "email": "alicja.kaczmarek@mpk-demo.local",
+    "department": "Centrum nadzoru ruchu",
+    "monitoredArea": "Srodmiescie + poludnie Krakowa",
+    "preferredViews": ["Raport dzienny", "Linie tramwajowe", "Alerty szczytu"],
+    "lastLoginAt": "2026-04-02T07:18:00",
+    "avatarInitials": "AK"
+  }
+}

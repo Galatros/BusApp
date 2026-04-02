@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 
-import type { DashboardFilters, DelayDashboardSource } from '../../../entities/delay-report/model/types';
+import type { DashboardFilters, DelayDashboardCatalog } from '../../../entities/delay-report/model/types';
 
 export type DateScopePreset = 'day' | 'week' | 'month' | 'year' | 'custom';
 
-function getAllRouteIds(source: DelayDashboardSource) {
-  return source.routes.map((route) => route.routeId);
+function getAllRouteIds(catalog: DelayDashboardCatalog) {
+  return catalog.routeGroups.flatMap((group) => group.routes.map((route) => route.routeId));
 }
 
 function parseDate(value: string) {
@@ -37,98 +37,186 @@ function clampDate(value: string, min: string, max: string) {
   return value;
 }
 
-function getPresetDateRange(source: DelayDashboardSource, preset: Exclude<DateScopePreset, 'custom'>, anchorEndDate: string) {
-  const clampedEndDate = clampDate(anchorEndDate, source.availableDateRange.start, source.availableDateRange.end);
+function getPresetDateRange(
+  catalog: DelayDashboardCatalog,
+  preset: Exclude<DateScopePreset, 'custom'>,
+  anchorEndDate: string
+) {
+  const clampedEndDate = clampDate(
+    anchorEndDate,
+    catalog.availableDateRange.start,
+    catalog.availableDateRange.end
+  );
 
   const startDateByPreset = {
     day: clampedEndDate,
-    week: addDays(clampedEndDate, -6),
     month: addDays(clampedEndDate, -29),
+    week: addDays(clampedEndDate, -6),
     year: addDays(clampedEndDate, -364)
   } satisfies Record<Exclude<DateScopePreset, 'custom'>, string>;
 
   return {
-    start: clampDate(startDateByPreset[preset], source.availableDateRange.start, source.availableDateRange.end),
-    end: clampedEndDate
+    end: clampedEndDate,
+    start: clampDate(
+      startDateByPreset[preset],
+      catalog.availableDateRange.start,
+      catalog.availableDateRange.end
+    )
   };
 }
 
-export function createDefaultDashboardFilters(source: DelayDashboardSource): DashboardFilters {
+export function createDefaultDashboardFilters(catalog: DelayDashboardCatalog): DashboardFilters {
   return {
-    selectedRouteIds: getAllRouteIds(source),
-    dateRange: source.defaultDateRange
+    selectedRouteIds: getAllRouteIds(catalog),
+    dateRange: catalog.defaultDateRange
   };
 }
 
-export function useDelayDashboardFilters(source: DelayDashboardSource) {
-  const [filters, setFilters] = useState<DashboardFilters>(() => createDefaultDashboardFilters(source));
+export function useDelayDashboardFilters(catalog: DelayDashboardCatalog | null) {
+  const [filters, setFilters] = useState<DashboardFilters | null>(null);
   const [isPanelExpanded, setIsPanelExpanded] = useState(true);
   const [activeDateScopePreset, setActiveDateScopePreset] = useState<DateScopePreset>('week');
+
+  useEffect(() => {
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setFilters((currentFilters) => currentFilters ?? createDefaultDashboardFilters(catalog));
+    });
+  }, [catalog]);
 
   function togglePanel() {
     setIsPanelExpanded((currentValue) => !currentValue);
   }
 
   function setStartDate(nextStartDate: string) {
-    setActiveDateScopePreset('custom');
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      dateRange: {
-        start: nextStartDate,
-        end: nextStartDate > currentFilters.dateRange.end ? nextStartDate : currentFilters.dateRange.end
-      }
-    }));
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setActiveDateScopePreset('custom');
+      setFilters((currentFilters) => {
+        if (!currentFilters) {
+          return createDefaultDashboardFilters(catalog);
+        }
+
+        return {
+          ...currentFilters,
+          dateRange: {
+            end: nextStartDate > currentFilters.dateRange.end ? nextStartDate : currentFilters.dateRange.end,
+            start: nextStartDate
+          }
+        };
+      });
+    });
   }
 
   function setEndDate(nextEndDate: string) {
-    setActiveDateScopePreset('custom');
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      dateRange: {
-        start: nextEndDate < currentFilters.dateRange.start ? nextEndDate : currentFilters.dateRange.start,
-        end: nextEndDate
-      }
-    }));
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setActiveDateScopePreset('custom');
+      setFilters((currentFilters) => {
+        if (!currentFilters) {
+          return createDefaultDashboardFilters(catalog);
+        }
+
+        return {
+          ...currentFilters,
+          dateRange: {
+            end: nextEndDate,
+            start: nextEndDate < currentFilters.dateRange.start ? nextEndDate : currentFilters.dateRange.start
+          }
+        };
+      });
+    });
   }
 
   function applyDateScopePreset(preset: Exclude<DateScopePreset, 'custom'>) {
-    setActiveDateScopePreset(preset);
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      dateRange: getPresetDateRange(source, preset, currentFilters.dateRange.end)
-    }));
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setActiveDateScopePreset(preset);
+      setFilters((currentFilters) => {
+        const safeFilters = currentFilters ?? createDefaultDashboardFilters(catalog);
+
+        return {
+          ...safeFilters,
+          dateRange: getPresetDateRange(catalog, preset, safeFilters.dateRange.end)
+        };
+      });
+    });
   }
 
   function toggleRoute(routeId: string) {
-    setFilters((currentFilters) => {
-      const routeIsSelected = currentFilters.selectedRouteIds.includes(routeId);
+    startTransition(() => {
+      setFilters((currentFilters) => {
+        if (!currentFilters) {
+          return currentFilters;
+        }
 
-      return {
-        ...currentFilters,
-        selectedRouteIds: routeIsSelected
-          ? currentFilters.selectedRouteIds.filter((currentRouteId) => currentRouteId !== routeId)
-          : [...currentFilters.selectedRouteIds, routeId]
-      };
+        const routeIsSelected = currentFilters.selectedRouteIds.includes(routeId);
+
+        return {
+          ...currentFilters,
+          selectedRouteIds: routeIsSelected
+            ? currentFilters.selectedRouteIds.filter((currentRouteId) => currentRouteId !== routeId)
+            : [...currentFilters.selectedRouteIds, routeId]
+        };
+      });
     });
   }
 
   function selectAllRoutes() {
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      selectedRouteIds: getAllRouteIds(source)
-    }));
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setFilters((currentFilters) => {
+        if (!currentFilters) {
+          return createDefaultDashboardFilters(catalog);
+        }
+
+        return {
+          ...currentFilters,
+          selectedRouteIds: getAllRouteIds(catalog)
+        };
+      });
+    });
   }
 
   function clearRouteSelection() {
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      selectedRouteIds: []
-    }));
+    startTransition(() => {
+      setFilters((currentFilters) => {
+        if (!currentFilters) {
+          return currentFilters;
+        }
+
+        return {
+          ...currentFilters,
+          selectedRouteIds: []
+        };
+      });
+    });
   }
 
   function resetFilters() {
-    setActiveDateScopePreset('week');
-    setFilters(createDefaultDashboardFilters(source));
+    if (!catalog) {
+      return;
+    }
+
+    startTransition(() => {
+      setActiveDateScopePreset('week');
+      setFilters(createDefaultDashboardFilters(catalog));
+    });
   }
 
   return {

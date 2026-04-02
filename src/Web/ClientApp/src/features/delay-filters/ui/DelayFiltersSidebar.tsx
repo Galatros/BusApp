@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import { CalendarRange, ChevronDown, Filter, Layers3, RotateCcw, X } from 'lucide-react';
 
-import type { DashboardFilters, DelayDashboardSource } from '../../../entities/delay-report/model/types';
+import type { DashboardFilters, DelayDashboardCatalog } from '../../../entities/delay-report/model/types';
 import { cx } from '../../../shared/lib/cx';
 import { formatDateRangeShort } from '../../../shared/lib/format';
 import styles from './DelayFiltersSidebar.module.css';
 
 type DelayFiltersSidebarProps = {
-  source: DelayDashboardSource;
+  catalog: DelayDashboardCatalog;
   filters: DashboardFilters;
   isExpanded: boolean;
   onTogglePanel: () => void;
@@ -20,7 +20,7 @@ type DelayFiltersSidebarProps = {
 };
 
 export function DelayFiltersSidebar({
-  source,
+  catalog,
   filters,
   isExpanded,
   onTogglePanel,
@@ -32,8 +32,8 @@ export function DelayFiltersSidebar({
   onEndDateChange
 }: DelayFiltersSidebarProps) {
   const selectedRouteIds = new Set(filters.selectedRouteIds);
+  const totalCount = catalog.routeGroups.reduce((count, group) => count + group.routes.length, 0);
   const selectedCount = filters.selectedRouteIds.length;
-  const totalCount = source.routes.length;
   const summaryLabel =
     selectedCount === totalCount ? 'Wszystkie linie' : `${selectedCount} z ${totalCount} linii`;
 
@@ -41,7 +41,7 @@ export function DelayFiltersSidebar({
     <div className={styles.wrap}>
       <button
         aria-expanded={isExpanded}
-        aria-label={isExpanded ? 'Zwiń panel filtrów' : 'Rozwiń panel filtrów'}
+        aria-label={isExpanded ? 'Zwin panel filtrow' : 'Rozwin panel filtrow'}
         className={styles.trigger}
         onClick={onTogglePanel}
         type="button"
@@ -53,7 +53,9 @@ export function DelayFiltersSidebar({
           <strong>Filtry</strong>
           <small>{summaryLabel}</small>
         </span>
-        <span className={styles.triggerDate}>{formatDateRangeShort(filters.dateRange.start, filters.dateRange.end)}</span>
+        <span className={styles.triggerDate}>
+          {formatDateRangeShort(filters.dateRange.start, filters.dateRange.end)}
+        </span>
         <span className={styles.triggerChevron}>
           <ChevronDown size={16} />
         </span>
@@ -73,7 +75,7 @@ export function DelayFiltersSidebar({
           </div>
 
           <button
-            aria-label="Zwiń panel filtrów"
+            aria-label="Zwin panel filtrow"
             className={styles.iconButton}
             onClick={onTogglePanel}
             type="button"
@@ -85,7 +87,10 @@ export function DelayFiltersSidebar({
         <section className={styles.summaryCard}>
           <div>
             <strong>{summaryLabel}</strong>
-            <small>Układ wzoruje sterowanie na górnym pasku aplikacji, a sam panel rozwija się po lewej stronie, żeby nie zabierać stałego miejsca dashboardowi.</small>
+            <small>
+              Panel steruje cala strona raportu. Kazda zmiana zakresu albo wyboru linii odpala osobne
+              zapytania do backendu dla wykresow.
+            </small>
           </div>
           <div className={styles.summaryMeta}>
             <span>
@@ -103,7 +108,10 @@ export function DelayFiltersSidebar({
           <div className={styles.sectionHeader}>
             <div>
               <span className={styles.sectionLabel}>Zakres dat</span>
-              <p>Dowolny zakres z lokalnych danych mockowych. Zmiana wpływa na mapę, ranking, histogram, linię trendu i macierzową heatmapę.</p>
+              <p>
+                Backend przygotowuje agregaty osobno dla kazdego wykresu. Front przesyla tylko wspolne
+                filtry, a wykresy laduja sie rownolegle.
+              </p>
             </div>
           </div>
 
@@ -111,8 +119,8 @@ export function DelayFiltersSidebar({
             <label className={styles.field}>
               <span>Od</span>
               <input
-                max={source.availableDateRange.end}
-                min={source.availableDateRange.start}
+                max={catalog.availableDateRange.end}
+                min={catalog.availableDateRange.start}
                 onChange={(event) => onStartDateChange(event.target.value)}
                 type="date"
                 value={filters.dateRange.start}
@@ -122,8 +130,8 @@ export function DelayFiltersSidebar({
             <label className={styles.field}>
               <span>Do</span>
               <input
-                max={source.availableDateRange.end}
-                min={source.availableDateRange.start}
+                max={catalog.availableDateRange.end}
+                min={catalog.availableDateRange.start}
                 onChange={(event) => onEndDateChange(event.target.value)}
                 type="date"
                 value={filters.dateRange.end}
@@ -136,7 +144,10 @@ export function DelayFiltersSidebar({
           <div className={styles.sectionHeader}>
             <div>
               <span className={styles.sectionLabel}>Linie</span>
-              <p>Możesz zaznaczyć kilka interesujących Cię tras. Trigger filtra zostaje cały czas na górze, a panel tylko się wysuwa.</p>
+              <p>
+                Mozesz zaznaczyc kilka interesujacych Cie tras. Kazdy widget zareaguje na ten sam zestaw
+                filtrow, ale pobierze swoj wlasny read model z API.
+              </p>
             </div>
           </div>
 
@@ -145,7 +156,7 @@ export function DelayFiltersSidebar({
               Wybierz wszystkie linie
             </button>
             <button className={styles.secondaryAction} onClick={onClearRouteSelection} type="button">
-              Wyczyść wybór
+              Wyczysc wybor
             </button>
             <button className={styles.ghostAction} onClick={onResetFilters} type="button">
               <RotateCcw size={14} />
@@ -154,7 +165,7 @@ export function DelayFiltersSidebar({
           </div>
 
           <div className={styles.groups}>
-            {source.routeGroups.map((group) => (
+            {catalog.routeGroups.map((group) => (
               <section className={styles.groupCard} key={group.groupId}>
                 <header className={styles.groupHeader}>
                   <strong>{group.label}</strong>
@@ -171,9 +182,11 @@ export function DelayFiltersSidebar({
                         className={cx(styles.routeButton, isSelected && styles.routeButtonActive)}
                         key={route.routeId}
                         onClick={() => onToggleRoute(route.routeId)}
-                        style={{
-                          '--route-accent': route.color
-                        } as CSSProperties}
+                        style={
+                          {
+                            '--route-accent': route.color
+                          } as CSSProperties
+                        }
                         type="button"
                       >
                         <span className={styles.routeBadge}>{route.badgeLabel}</span>

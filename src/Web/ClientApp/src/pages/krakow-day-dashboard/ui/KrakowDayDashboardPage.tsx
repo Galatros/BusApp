@@ -1,17 +1,15 @@
-import { getStaticDelayDashboardSource } from '../../../entities/delay-report/api/staticDelayDashboardRepository';
-import { buildDelayDashboardSnapshot } from '../../../entities/delay-report/model/selectors';
 import { DelayFiltersSidebar } from '../../../features/delay-filters/ui/DelayFiltersSidebar';
 import { useDelayDashboardFilters } from '../../../features/delay-filters/model/useDelayDashboardFilters';
 import { DateScopeTabs } from '../../../features/delay-filters/ui/DateScopeTabs';
 import { UserProfileCard } from '../../../features/current-user/ui/UserProfileCard';
 import { ThemeModeToggle } from '../../../features/theme/ui/ThemeModeToggle';
+import { useDelayDashboardCatalog } from '../../../entities/delay-report/api/useDelayDashboardCatalog';
 import { DelayDashboard } from '../../../widgets/delay-dashboard/ui/DelayDashboard';
-import { delayDashboardChartPolicies } from '../../../widgets/delay-dashboard/model/chartPolicies';
+import { useKrakowDayDashboardData } from '../model/useKrakowDayDashboardData';
 import styles from './KrakowDayDashboardPage.module.css';
 
-const source = getStaticDelayDashboardSource();
-
 export function KrakowDayDashboardPage() {
+  const catalogQuery = useDelayDashboardCatalog();
   const {
     filters,
     activeDateScopePreset,
@@ -24,14 +22,40 @@ export function KrakowDayDashboardPage() {
     selectAllRoutes,
     clearRouteSelection,
     resetFilters
-  } = useDelayDashboardFilters(source);
+  } = useDelayDashboardFilters(catalogQuery.data);
+  const { charts, isRefreshing } = useKrakowDayDashboardData(filters);
 
-  const snapshot = buildDelayDashboardSnapshot(source, filters, delayDashboardChartPolicies);
+  if (catalogQuery.isLoading && !catalogQuery.data) {
+    return (
+      <main className={styles.pageState}>
+        <div className={styles.stateCard}>
+          <strong>Ladowanie dashboardu</strong>
+          <p>Trwa pobieranie katalogu filtrow i konfiguracji raportu.</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (catalogQuery.error && !catalogQuery.data) {
+    return (
+      <main className={styles.pageState}>
+        <div className={styles.stateCard}>
+          <strong>Nie udalo sie zaladowac dashboardu</strong>
+          <p>{catalogQuery.error}</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!catalogQuery.data || !filters) {
+    return null;
+  }
 
   return (
     <main className={styles.page}>
       <div className={styles.topBar}>
         <DelayFiltersSidebar
+          catalog={catalogQuery.data}
           filters={filters}
           isExpanded={isPanelExpanded}
           onClearRouteSelection={clearRouteSelection}
@@ -41,7 +65,6 @@ export function KrakowDayDashboardPage() {
           onStartDateChange={setStartDate}
           onTogglePanel={togglePanel}
           onToggleRoute={toggleRoute}
-          source={source}
         />
 
         <div className={styles.topBarScopes}>
@@ -55,7 +78,12 @@ export function KrakowDayDashboardPage() {
       </div>
 
       <section className={styles.content}>
-        <DelayDashboard snapshot={snapshot} />
+        <DelayDashboard
+          catalog={catalogQuery.data}
+          charts={charts}
+          filters={filters}
+          isRefreshing={isRefreshing}
+        />
       </section>
     </main>
   );

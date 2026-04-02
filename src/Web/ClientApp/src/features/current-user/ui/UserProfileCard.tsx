@@ -1,21 +1,33 @@
 import { useState } from 'react';
 import { BadgeCheck, ChevronDown, ChevronUp, LogIn, Mail, MapPinned, ShieldCheck } from 'lucide-react';
 
-import { getStaticCurrentUserSession } from '../api/staticCurrentUser';
+import { useCurrentUserSession } from '../model/useCurrentUserSession';
 import { formatDashboardDate, formatShortTime } from '../../../shared/lib/format';
 import styles from './UserProfileCard.module.css';
 
-const currentUserSession = getStaticCurrentUserSession();
-
 export function UserProfileCard() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const sessionQuery = useCurrentUserSession();
 
-  if (!currentUserSession.isAuthenticated || !currentUserSession.profile) {
+  if (sessionQuery.isLoading && !sessionQuery.data) {
+    return (
+      <button
+        aria-label="Ladowanie profilu"
+        className={styles.loginButton}
+        title="Ladowanie profilu"
+        type="button"
+      >
+        <span>Ladowanie...</span>
+      </button>
+    );
+  }
+
+  if (!sessionQuery.data?.isAuthenticated || !sessionQuery.data.profile) {
     return (
       <button
         aria-label="Zaloguj sie"
         className={styles.loginButton}
-        title="Zaloguj sie"
+        title={sessionQuery.error ?? 'Zaloguj sie'}
         type="button"
       >
         <span className={styles.loginIcon}>
@@ -26,7 +38,7 @@ export function UserProfileCard() {
     );
   }
 
-  const profile = currentUserSession.profile;
+  const profile = sessionQuery.data.profile;
 
   return (
     <div className={styles.wrap}>
@@ -52,7 +64,9 @@ export function UserProfileCard() {
               <strong>{profile.fullName}</strong>
               <small>{profile.roleLabel}</small>
             </div>
-            <span className={styles.status}>Frontend demo</span>
+            <span className={styles.status}>
+              {sessionQuery.isRefreshing ? 'Odswiezanie' : 'Sesja aktywna'}
+            </span>
           </div>
 
           <div className={styles.detailList}>

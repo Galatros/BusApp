@@ -1,7 +1,8 @@
-﻿using BusApp.Application.Common.Interfaces;
+using BusApp.Application.Common.Interfaces;
+using BusApp.Application.DelayReports.Common.Interfaces;
 using BusApp.Infrastructure.Data;
 using BusApp.Infrastructure.Data.Interceptors;
-using BusApp.Infrastructure.DelayAnalytics;
+using BusApp.Infrastructure.DelayReports;
 using BusApp.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -17,16 +18,33 @@ public static class DependencyInjection
     {
         var connectionString = builder.Configuration.GetConnectionString(Services.Database);
         Guard.Against.Null(connectionString, message: $"Connection string '{Services.Database}' not found.");
-        var delayAnalyticsSection = builder.Configuration.GetSection(DelayAnalyticsOptions.SectionName);
-        var delayAnalyticsOptions = new DelayAnalyticsOptions
+
+        var delayReportsMockOptions = new DelayReportsMockOptions
         {
-            CsvPath = delayAnalyticsSection["CsvPath"] ?? @"C:\Users\user\Desktop\Delays.csv",
-            DefaultWindowMinutes = int.TryParse(delayAnalyticsSection["DefaultWindowMinutes"], out var defaultWindowMinutes)
-                ? defaultWindowMinutes
-                : 180,
-            RecentDeduplicationWindowSize = int.TryParse(delayAnalyticsSection["RecentDeduplicationWindowSize"], out var deduplicationWindowSize)
-                ? deduplicationWindowSize
-                : 10_000
+            DashboardSeedPath = Path.Combine(
+                builder.Environment.ContentRootPath,
+                "ClientApp",
+                "src",
+                "shared",
+                "mocks",
+                "krakow",
+                "dashboard-source.json"),
+            StopRankingSeedPath = Path.Combine(
+                builder.Environment.ContentRootPath,
+                "ClientApp",
+                "src",
+                "shared",
+                "mocks",
+                "krakow",
+                "stop-delay-ranking.json"),
+            CurrentUserSessionPath = Path.Combine(
+                builder.Environment.ContentRootPath,
+                "ClientApp",
+                "src",
+                "shared",
+                "mocks",
+                "krakow",
+                "current-user-session.json")
         };
 
         builder.Services.AddScoped<ISaveChangesInterceptor, AuditableEntityInterceptor>();
@@ -63,8 +81,8 @@ public static class DependencyInjection
             .AddApiEndpoints();
 
         builder.Services.AddSingleton(TimeProvider.System);
-        builder.Services.AddSingleton(delayAnalyticsOptions);
-        builder.Services.AddSingleton<IDelayAnalyticsService, DelayAnalyticsService>();
+        builder.Services.AddSingleton(delayReportsMockOptions);
+        builder.Services.AddSingleton<IDelayReportReadService, DelayReportMockReadService>();
         builder.Services.AddTransient<IIdentityService, IdentityService>();
     }
 }
