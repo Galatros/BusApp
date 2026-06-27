@@ -1,19 +1,13 @@
-﻿using System.Reflection;
-using BusApp.Application.Common.Interfaces;
-using BusApp.Domain.Entities;
-using BusApp.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusApp.Infrastructure.Data;
 
-public class ApplicationDbContext : IdentityDbContext<ApplicationUser>, IApplicationDbContext
+// Kept as scaffolding for a future local database. The app currently sources dashboard data
+// from the (mock Snowflake) IDelayDashboardSourceProvider, so there are no entities yet.
+public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
-
-    public DbSet<TodoList> TodoLists => Set<TodoList>();
-
-    public DbSet<TodoItem> TodoItems => Set<TodoItem>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

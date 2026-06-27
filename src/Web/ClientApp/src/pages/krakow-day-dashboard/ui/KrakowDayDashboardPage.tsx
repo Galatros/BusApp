@@ -1,62 +1,44 @@
-import { getStaticDelayDashboardSource } from '../../../entities/delay-report/api/staticDelayDashboardRepository';
-import { buildDelayDashboardSnapshot } from '../../../entities/delay-report/model/selectors';
-import { DelayFiltersSidebar } from '../../../features/delay-filters/ui/DelayFiltersSidebar';
-import { useDelayDashboardFilters } from '../../../features/delay-filters/model/useDelayDashboardFilters';
-import { DateScopeTabs } from '../../../features/delay-filters/ui/DateScopeTabs';
-import { UserProfileCard } from '../../../features/current-user/ui/UserProfileCard';
-import { ThemeModeToggle } from '../../../features/theme/ui/ThemeModeToggle';
-import { DelayDashboard } from '../../../widgets/delay-dashboard/ui/DelayDashboard';
-import { delayDashboardChartPolicies } from '../../../widgets/delay-dashboard/model/chartPolicies';
+import { useState } from 'react';
+
+import { useDelayDashboardSource } from '../../../entities/delay-report/api/useDelayDashboardSource';
+import { KrakowDayDashboardView } from './KrakowDayDashboardView';
 import styles from './KrakowDayDashboardPage.module.css';
 
-const source = getStaticDelayDashboardSource();
-
 export function KrakowDayDashboardPage() {
-  const {
-    filters,
-    activeDateScopePreset,
-    isPanelExpanded,
-    togglePanel,
-    setStartDate,
-    setEndDate,
-    applyDateScopePreset,
-    toggleRoute,
-    selectAllRoutes,
-    clearRouteSelection,
-    resetFilters
-  } = useDelayDashboardFilters(source);
+  const [attempt, setAttempt] = useState(0);
 
-  const snapshot = buildDelayDashboardSnapshot(source, filters, delayDashboardChartPolicies);
+  // Remounting on retry re-runs the data-loading effect inside the loader.
+  return <DashboardSourceLoader key={attempt} onRetry={() => setAttempt((value) => value + 1)} />;
+}
 
-  return (
-    <main className={styles.page}>
-      <div className={styles.topBar}>
-        <DelayFiltersSidebar
-          filters={filters}
-          isExpanded={isPanelExpanded}
-          onClearRouteSelection={clearRouteSelection}
-          onEndDateChange={setEndDate}
-          onResetFilters={resetFilters}
-          onSelectAllRoutes={selectAllRoutes}
-          onStartDateChange={setStartDate}
-          onTogglePanel={togglePanel}
-          onToggleRoute={toggleRoute}
-          source={source}
-        />
+function DashboardSourceLoader({ onRetry }: { onRetry: () => void }) {
+  const state = useDelayDashboardSource();
 
-        <div className={styles.topBarScopes}>
-          <DateScopeTabs activePreset={activeDateScopePreset} onSelectPreset={applyDateScopePreset} />
-        </div>
-
-        <div className={styles.topBarActions}>
-          <UserProfileCard />
-          <ThemeModeToggle />
+  if (state.status === 'loading') {
+    return (
+      <div className={styles.stateScreen}>
+        <div className={styles.stateCard}>
+          <div className={styles.spinner} aria-hidden="true" />
+          <p className={styles.stateTitle}>Ładowanie danych dashboardu…</p>
+          <p className={styles.stateMessage}>Pobieram dane opóźnień z backendu.</p>
         </div>
       </div>
+    );
+  }
 
-      <section className={styles.content}>
-        <DelayDashboard snapshot={snapshot} />
-      </section>
-    </main>
-  );
+  if (state.status === 'error') {
+    return (
+      <div className={styles.stateScreen}>
+        <div className={styles.stateCard}>
+          <p className={styles.stateTitle}>Nie udało się załadować danych</p>
+          <p className={styles.stateMessage}>{state.error}</p>
+          <button className={styles.retryButton} type="button" onClick={onRetry}>
+            Spróbuj ponownie
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return <KrakowDayDashboardView source={state.source} />;
 }
